@@ -1,51 +1,14 @@
-INDUSTRIAL FRONTIER — VERSION 12
-================================
-INSTALLATION (GitHub Pages)
-1. Extrayez le ZIP et déposez les fichiers à la racine du dépôt
-   Industrial-frontier en remplaçant les anciennes versions.
-2. Attendez la publication GitHub Pages et actualisez (Ctrl+F5).
-3. V12 repart sur une nouvelle partie. Les sauvegardes V11 ne sont pas
-   converties. Le stockage local p12 est indépendant ; la synchronisation
-   Google utilise users/<uid>/saves/v12. Si les règles Firestore sont
-   limitées à un ancien document, autorisez le nouveau au propriétaire.
-   Ne désactivez pas la sécurité Firestore.
+INDUSTRIAL FRONTIER — V13
+Installation : extraire les fichiers du ZIP à la racine du dépôt GitHub Pages existant, remplacer les fichiers précédents et actualiser la page après le déploiement.
 
-NOUVEAUTÉS
-- Carte : tailles et positions visuelles stables, même avant découverte.
-  Vue galactique étalée sans grille de fond ; distances et durées inchangées.
-- Surfaces : dimensions variables par astre, terrains visibles après
-  analyse orbitale, gisements révélés au rover ; chaînes montagneuses,
-  ravins, rivières, mers et îles riches en ressources possibles.
-  Ponts et tunnels MK1/MK2/MK3 : longueurs 5/10/15 km.
-- Flotte : réservoirs explorateurs et ravitailleurs de 250 L.
-- Chargement progressif : le seuil de départ n'empêche plus de charger
-  les ressources immédiatement. Le cargo attend sur place si nécessaire.
-- Tutoriel : signaux réels de la partie, chaîne fer ou nickel, validation
-  des routes, suppression du bandeau une fois terminé.
-- Recettes : recherche, entrées à gauche, sorties à droite, validation.
-- Recherche : graphes horizontaux, prérequis, détails, zoom, machines
-  reclassées. Atelier de taille dans Solides, raffineries séparées,
-  mélangeur de liquides dans Liquides. Suppression des branches de
-  prospection/cartographie/automatisation d'exploration superflues.
-- Boutons de test : +1 000 000 Cr et déblocage de toutes les recherches.
+Nouveautés :
+- Grille de secteurs hexagonaux neutres sur la carte galactique, affichage facultatif. Aucun niveau de danger, aucune zone d'influence attribuée à ce stade ; pas de piraterie active.
+- Diplomatie : réputation de -100 à +100, évoluant selon les ventes, leur régularité, la couverture de la demande et la diversité. Progression positive de plus en plus lente ; paliers fiscaux positifs et négatifs, embargo à -75, récupération progressive. La restriction industrielle à -100 est prévue pour les futures zones d'influence. Aucune variation pour les astres commerciaux non découverts. Coefficients provisoires à équilibrer.
+- Construction directement sur la carte : tunnels, ponts et rails par sélection des extrémités, aperçu et validation ; tracés orthogonaux, rails droits, passages à niveau visibles. Routes entre bâtiments avec possibilité de points de passage et choix du niveau. Pas de second système de routes libres.
+- Gares accessibles aux camions ; transfert de marchandises entre camions, gares et trains corrigé.
+- Tunnels et ponts 5/10/15 km ; passages étroits dans les chaînes de montagnes ; rivières et mers de même couleur. Surfaces variées, satellites de 20 x 20 au minimum.
+- Revente du spatioport autorisée, avertissement intégré au jeu, perte des stocks restants, routes associées interrompues. Fenêtres de confirmation intégrées à l'interface.
+- Tutoriel : validation des routes terrestres d'une chaîne de fer ou de nickel, y compris via un entrepôt.
 
-COMPARTIMENTS
-- Gaz et liquides séparés, sans distinction de stockage brut/transformé.
-- Pour chaque type, sélectionner la ressource de chaque compartiment.
-  Les réservoirs d'une même ressource cumulent leur capacité.
-- QG, spatioports et entrepôts : MK1/MK2/MK3 = 1/2/4 compartiments.
-- Gares : recherches de compartimentage indépendantes du niveau de gare.
-- Terminaux commerciaux : MK1/2/3/4 = 1/2/4/8 ; modernisation globale.
-  MK4 nécessite 75 de relation avec une planète pétrochimique.
-- Attribuer d'abord des compartiments compatibles au départ et à l'arrivée
-  de la route, puis choisir la ressource à transporter.
-- Un compartiment ne peut pas être réattribué si le stock restant
-  ne tient pas dans les autres compartiments de la même ressource.
-- Les wagons et véhicules citernes ne mélangent pas leurs ressources.
-
-TESTS ET LIMITES
-- Tests moteur Node, interface DOM simulée et scénarios de stockage.
-- Équilibrage provisoire (prix, capacités, flux).
-- Le lancement Chromium dans cet environnement a échoué faute de binaire.
-  Le rendu réel dans un navigateur et la connexion Firebase sont à tester.
-- Aucune illustration ou bibliothèque graphique ajoutée.
+Sauvegardes : V13 utilise un nouvel emplacement de sauvegarde (locale et cloud) ; une nouvelle partie est nécessaire. Les anciennes sauvegardes V12 ne sont pas migrées. 
+Tests : moteur, transport intermodal, stockage et DOM simulé ; connexion Google et rendu dans un navigateur réel à vérifier après déploiement.
