@@ -1,60 +1,51 @@
-INDUSTRIAL FRONTIER — VERSION 11
+INDUSTRIAL FRONTIER — VERSION 12
 ================================
 INSTALLATION (GitHub Pages)
-1. Si vous voulez conserver une trace de votre V10, exportez sa sauvegarde.
-2. Extrayez le ZIP et déposez tous les fichiers à la racine du dépôt
+1. Extrayez le ZIP et déposez les fichiers à la racine du dépôt
    Industrial-frontier en remplaçant les anciennes versions.
-3. Attendez la publication GitHub Pages et actualisez (Ctrl+F5).
-4. V11 commence une nouvelle partie. Les sauvegardes V10 ne sont pas
-   converties. Le stockage local p11 est indépendant ; la synchronisation
-   Google utilise users/<uid>/saves/v11. Si les règles Firestore sont
-   limitées à main, autorisez le document v11 à son propriétaire uniquement.
+2. Attendez la publication GitHub Pages et actualisez (Ctrl+F5).
+3. V12 repart sur une nouvelle partie. Les sauvegardes V11 ne sont pas
+   converties. Le stockage local p12 est indépendant ; la synchronisation
+   Google utilise users/<uid>/saves/v12. Si les règles Firestore sont
+   limitées à un ancien document, autorisez le nouveau au propriétaire.
+   Ne désactivez pas la sécurité Firestore.
 
-CONTENU
-- Recherche : cinq domaines et 226 technologies/niveaux, avec arbres,
-  prérequis, progression diplomatique, garde-fous d'achat et modèles MK.
-- Machines : 100/140/200 % de débit, 100/120/140 % de Nexium,
-  100/150/200 % de buffers. Remplacement physique des machines.
-- Terminaux commerciaux : modernisation globale de la capacité ;
-  achats au dernier niveau. Gros produits transportés en UP.
-- Mélangeur de liquides, recettes nouvelles et débouchés commerciaux.
-- Carte : identifiants Sxxx, tailles variées, zoom initial plus large,
-  filtres incluant les vaisseaux. Dimensions 1 km/case.
-- Explorateurs et ravitailleurs : réservoir 300 L, vitesses 15 et 6 US/j.
-  Bases d'affectation, retour automatique, escales, analyse orbitale.
-  Rovers, détection/prospection, file de destinations et secteurs.
-- QG : stockage, énergie, achats automatiques, réserve stratégique,
-  priorités, prévision, responsables de secteur, manutention.
-- Génie civil : routes persistantes, ponts et tunnels manuels,
-  coût et longueur/largeur, voies ferrées droites et passages à niveau.
-- Trains : locomotives et wagons (10 maximum), gares, escales,
-  seuils de chargement/déchargement par catégorie, stocks et carburant.
-- Orbital : ascenseurs (Ferrath 75) et chantiers autonomes (Genesis 100).
-- Atlas des uniques : noms connus, localisation masquée avant exploration.
-- Aucune image externe ni bibliothèque graphique ajoutée.
+NOUVEAUTÉS
+- Carte : tailles et positions visuelles stables, même avant découverte.
+  Vue galactique étalée sans grille de fond ; distances et durées inchangées.
+- Surfaces : dimensions variables par astre, terrains visibles après
+  analyse orbitale, gisements révélés au rover ; chaînes montagneuses,
+  ravins, rivières, mers et îles riches en ressources possibles.
+  Ponts et tunnels MK1/MK2/MK3 : longueurs 5/10/15 km.
+- Flotte : réservoirs explorateurs et ravitailleurs de 250 L.
+- Chargement progressif : le seuil de départ n'empêche plus de charger
+  les ressources immédiatement. Le cargo attend sur place si nécessaire.
+- Tutoriel : signaux réels de la partie, chaîne fer ou nickel, validation
+  des routes, suppression du bandeau une fois terminé.
+- Recettes : recherche, entrées à gauche, sorties à droite, validation.
+- Recherche : graphes horizontaux, prérequis, détails, zoom, machines
+  reclassées. Atelier de taille dans Solides, raffineries séparées,
+  mélangeur de liquides dans Liquides. Suppression des branches de
+  prospection/cartographie/automatisation d'exploration superflues.
+- Boutons de test : +1 000 000 Cr et déblocage de toutes les recherches.
 
-COMMENT UTILISER LE FERROVIAIRE
-1. Rechercher la voie ferrée, les gares, la locomotive et les wagons.
-2. Acheter puis livrer les gares et le matériel sur l'astre.
-3. Dans Surface > Infrastructures de transport, choisir Voie ferrée
-   puis cliquer les deux extrémités d'une ligne droite ; valider.
-4. Installer au moins deux gares sur la ligne (cases explorées).
-5. Utiliser Ferroviaire > Composer un train. Choisir les wagons et
-   les gares, ajouter les ressources à charger/décharger et régler
-   les quatre seuils par gare. Le train revient en sens inverse.
-6. Créer les routes routières reliant les usines et les gares.
-   Pour une traversée perpendiculaire, livrer et installer un passage à niveau.
-   Les ouvrages seuls ne sont pas des routes : construire la route ou
-   le rail par-dessus. Supprimer d'abord les itinéraires utilisateurs
-   avant de détruire une infrastructure.
-7. Un train suspendu, vide et en gare peut être modifié ou dissous.
+COMPARTIMENTS
+- Gaz et liquides séparés, sans distinction de stockage brut/transformé.
+- Pour chaque type, sélectionner la ressource de chaque compartiment.
+  Les réservoirs d'une même ressource cumulent leur capacité.
+- QG, spatioports et entrepôts : MK1/MK2/MK3 = 1/2/4 compartiments.
+- Gares : recherches de compartimentage indépendantes du niveau de gare.
+- Terminaux commerciaux : MK1/2/3/4 = 1/2/4/8 ; modernisation globale.
+  MK4 nécessite 75 de relation avec une planète pétrochimique.
+- Attribuer d'abord des compartiments compatibles au départ et à l'arrivée
+  de la route, puis choisir la ressource à transporter.
+- Un compartiment ne peut pas être réattribué si le stock restant
+  ne tient pas dans les autres compartiments de la même ressource.
+- Les wagons et véhicules citernes ne mélangent pas leurs ressources.
 
 TESTS ET LIMITES
-- Équilibrage provisoire : en particulier coûts, flux, vitesses et prix.
-- Tests Node : node test-v11.cjs et node test-ui-v11.cjs (DOM simulé).
+- Tests moteur Node, interface DOM simulée et scénarios de stockage.
+- Équilibrage provisoire (prix, capacités, flux).
 - Le lancement Chromium dans cet environnement a échoué faute de binaire.
   Le rendu réel dans un navigateur et la connexion Firebase sont à tester.
-- Les compartiments de stockage sont attribués aux matériaux selon les
-  stocks présents ; pas de mélange entre compartiments. Les simulations
-  de trains ne modélisent pas les collisions entre convois.
-- Défense et sécurité restent hors de cette mise à jour.
+- Aucune illustration ou bibliothèque graphique ajoutée.
