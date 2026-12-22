@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict'),G=require('./engine.js');
+const mk=(seed=42)=>{let s=G.fresh(seed);s.cash=1e9;s.speed=0;return s};
+let s=mk(),map=JSON.stringify(G.PLANETS),count=Object.keys(G.PLANETS).length;
+assert.equal(s.version,11);assert.equal(new Set(Object.values(G.PLANETS).filter(p=>p.signal).map(p=>p.signal)).size,Object.values(G.PLANETS).filter(p=>p.signal).length);
+assert(G.raw.every(k=>G.SITES.some(l=>G.PLANETS[l].resources[k])));
+assert(Object.keys(G.DATA.mats).every(k=>G.MARKETS.some(l=>G.MARKET[l][k])));
+assert.equal(G.BUILD.mine2.rate,1260);assert.equal(G.BUILD.mine3.rate,1800);assert(Math.abs(G.BUILD.mine3.energy-100.8)<.001);
+assert(!G.buy(s,'pump'));assert(!G.buy(s,'mine2'));assert(!G.research(s,'mine3'));assert(G.research(s,'mine2'));assert(G.buy(s,'mine2'));
+assert(G.research(s,'mine3'));let manuf=Object.keys(G.MARKET_INFO).find(k=>G.MARKET_INFO[k].family==='Manufacturières');s.marketKnown[manuf]=true;s.relations[manuf]=80; // mine3 has no diplomatic requirement
+// mine3 is available after mine2 regardless of relations (not truck3)
+function research(id){let t=G.TECH[id];for(let p of [].concat(t.prev||[]))if(!G.unlocked(s,p))research(p);if(t.rel){let k=t.rel.unique?t.rel.family:Object.keys(G.MARKET_INFO).find(k=>G.MARKET_INFO[k].family===t.rel.family);s.marketKnown[k]=true;s.relations[k]=100;}if(!G.unlocked(s,id))assert(G.research(s,id),id)}
+function port(loc,x=50,y=50,type='module'){s.sites[loc].explored=true;s.kits[loc][type]=1;if(!G.chooseLanding(s,x,y,loc)){outer:for(let y=0;y<100;y++)for(let x=0;x<100;x++)if(G.chooseLanding(s,x,y,loc))break outer}assert(G.port(s,loc));s.stocks[loc].fuel=1000;s.stocks[loc].nex=1000;return G.port(s,loc)}
+function place(loc,k,x,y){s.sites[loc].revealed[y*100+x]=1;s.kits[loc][k]=(s.kits[loc][k]||0)+1;assert(G.place(s,k,x,y,loc),k);return s.sites[loc].buildings.at(-1)}
+function ship(type,loc='hq'){assert(G.buy(s,type));let sh=Object.values(s.ships).at(-1);sh.loc=loc;sh.home=loc;sh.tank=G.SHIPS[type].tank;return sh}
+port('mine');let d=s.sites.mine.deposits[0];let ex=place('mine','mine',d.cx,d.cy);let co=place('mine','concentrator',54,49);s.kits.mine.truck=2;assert(G.route(s,ex.id,co.id,'ore',1));G.tick(s,120);assert(co.stock.ore>0||co.stock.concentrate>0);assert(Object.keys(s.sites.mine.roads).length);
+let rover=s.sites.mine.rover;assert(G.roverTo(s,58,50,'mine'));G.tick(s,80);assert.equal(Math.round(rover.x),58);
+research('hover');let mountain;for(let y=0;y<100&&!mountain;y++)for(let x=0;x<100;x++)if(G.terrain(s,x,y,'mine').type===1){mountain=[x,y];break}assert(mountain);assert(G.roverTo(s,...mountain,'mine'));
+research('rail');research('station');research('loco1');research('wagonsolid1');research('crossing');
+let line;outer:for(let y=0;y<100;y++)for(let x=0;x<90;x++){if(G.infrastructurePreview(s,'mine','rail',[[x,y],[x+10,y]])){line=[[x,y],[x+10,y]];break outer}}assert(line);assert(G.buildInfrastructure(s,'mine','rail',line));let rail=s.sites.mine.rails.at(-1);let a=place('mine','station',...line[0]),b=place('mine','station',...line[1]);s.kits.mine.loco1=1;s.kits.mine.wagonsolid1=1;a.stock.iron=300;s.stocks.mine.fuel=1000;assert(G.makeTrain(s,'mine',rail.id,'loco1',['wagonsolid1'],[{id:a.id,load:['iron'],minLoad:{solid:20}},{id:b.id,unload:['iron'],minUnload:{solid:100}}]));G.tick(s,20);assert(b.stock.iron>0);assert(s.metrics.mine.trainFuel>0||s.history.at(-1)?.rows.mine.trainFuel>0);assert(!G.destroyInfrastructure(s,'mine','rail',rail.id));let [x,y]=line[0];s.kits.mine.crossing=2;assert(G.putCrossing(s,'mine',x+4,y));assert(!G.putCrossing(s,'mine',x+5,y));
+research('bridge1');research('tunnel1');research('road2');let road;outer:for(let y=0;y<100;y++)for(let x=0;x<99;x++){if(G.infrastructurePreview(s,'mine','road',[[x,y],[x+1,y]],2)){let p=G.infrastructurePreview(s,'mine','road',[[x,y],[x+1,y]],2);if(p.price>0){road=[[x,y],[x+1,y]];break outer}}}assert(road);assert(G.buildInfrastructure(s,'mine','road',road,2));assert(!G.buildInfrastructure(s,'mine','road',road,1));
+research('hq_nex2');assert.equal(G.categoryCap(s,'hq','nex'),50000);research('autoNex');s.hqRules.nex.on=true;G.tick(s,6);assert(s.stocks.hq.nex>0);
+research('terminal2');assert(G.ITEMS.terminal[0].includes('MK2'));s.marketKnown.market=true;s.terminals.market=true;assert.equal(G.categoryCap(s,'market','produits'),900);
+research('terminal3');assert(G.categoryCap(s,'market','produits')>=1200);assert(G.BUILD.module3.caps.produits>=1200&&G.BUILD.module2.caps.produits<1200);assert(G.WAGONS.wagonproduits3.cap>=1200);
+s.stocks.hq.fuel=10000;let explorer=ship('explorer');let unknown=G.SITES.find(k=>!G.known(s,k)&&G.explorationOptions(s,k).some(o=>o.ready));assert(unknown);assert(G.explore(s,unknown,explorer.id));G.tick(s,800);assert(G.known(s,unknown));assert.equal(explorer.loc,'hq');
+let builder=ship('builder');assert(G.relocate(s,builder.id,'mine'));G.tick(s,350);assert.equal(builder.home,'mine');
+research('orbital');let pos;outer:for(let y=-1.7;y<2.5;y+=.1)for(let x=-1.7;x<2.5;x+=.1)if(Object.values(G.PLANETS).every(p=>Math.hypot(p.x-x,p.y-y)>=.09)){pos=[x,y];break outer}assert(pos);let orb=G.createOrbital(s,...pos);assert(orb);assert(!G.canFuel(s,orb));for(let [k,n] of Object.entries(G.orbitalRequirements()))s.stocks[orb][k]=n;G.tick(s,1);assert(s.orbitals[orb].complete);assert(G.canFuel(s,orb));
+let snapshot=JSON.parse(G.serialize(s));s=G.migrate(snapshot);assert(s.orbitals[orb]?.complete);G.tick(s,1);assert(G.port(s,orb));assert.equal(G.migrate({version:10}).version,11);
+console.log('PASS',count,'astres ;',Object.keys(G.TECH).length,'technologies ; catalogue, recherches, terrain, routes, trains, QG, exploration, chantiers et sauvegardes V11');
