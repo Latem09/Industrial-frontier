@@ -1,99 +1,97 @@
-INDUSTRIAL FRONTIER — VERSION 19
+INDUSTRIAL FRONTIER — VERSION 20
 ================================
 
 INSTALLATION
 ------------
-1. Avant mise à jour, exporter la sauvegarde JSON de la V18 (bouton Exporter).
+1. Exporter sa sauvegarde JSON de la V19 avant installation.
 2. Décompresser le ZIP dans le dépôt GitHub Pages existant, remplacer les huit
-   fichiers précédents et vérifier que index.html est bien à la racine.
-3. Après déploiement, recharger la page. Les fichiers utilisent le suffixe v=19.
+   fichiers précédents et vérifier que index.html est à la racine.
+3. Recharger la page après le déploiement. Les fichiers utilisent le suffixe v=20.
 4. Si nécessaire, importer la sauvegarde exportée.
 
-Les sauvegardes V13 à V18 sont migrées automatiquement. Les noms, possessions,
-stocks, recherches, statistiques existantes et coordonnées physiques de la
-galaxie sont conservés. Une mission déjà engagée sous une version antérieure
-termine son vol sans appliquer rétroactivement les nouveaux risques. La nouvelle
-génération d'univers protège la région de départ contre les zones les plus
-dangereuses ; ce déplacement préventif des marchés ne concerne pas les parties
-déjà créées. Le chemin de sauvegarde locale et cloud n'est pas modifié.
+Les sauvegardes V13 à V19 sont reconnues. Les coordonnées des parties existantes
+sont conservées, y compris les chevauchements historiques. L'isolement des marchés
+noirs s'applique exclusivement aux nouveaux univers générés en V20.
+Les quatre mercenaires provisoires sont supprimés. Si l'un était sous contrat,
+son prix initial est remboursé une seule fois (enregistré avec les reventes et
+remboursements). Les missions spatiales, installations et autres données existantes
+ne sont pas modifiées par cette opération.
+Le chemin de sauvegarde locale et cloud est inchangé.
 
-NOUVEAUTÉS V19
---------------
-1. Carte galactique et diplomatie
-- Grille de 25 x 25 secteurs hexagonaux (625 secteurs).
-- Filtres : secteurs, influence diplomatique, sécurité/piraterie.
-- 47 profils commerciaux, H0/C1/C2, seuil maximal d'exploitation et danger
-  distinct pour chaque couronne. Les marchés noirs n'imposent pas de plafond.
-- Une planète non découverte n'applique ni influence ni piraterie.
-- Les réglementations superposées sont indépendantes ; à profondeur identique,
-  la piraterie la plus élevée prévaut, tandis qu'une couronne intérieure
-  prévaut sur une zone plus extérieure.
-- Un corridor pour une couronne ou deux corridors continus pour deux couronnes,
-  choisis à partir de la graine du monde, divisent le risque par deux.
-  Aucun corridor sur les marchés noirs.
+NOUVEAUTÉS
+----------
+1. Mercenaires
+- Les 12 profils définitifs remplacent les 4 provisoires. Noms, organisations,
+  vaisseaux, biographies et mondes de recrutement correspondent au catalogue validé.
+- Capitaines : 1 secteur ; commandants : 7 secteurs ; amiraux : 19 secteurs.
+  Diviseurs de danger distincts, allant de 1,5 à 4.
+- Réputation minimale : 25 / 50 / 75 pour les grades respectifs, sauf les
+  six interlopes des marchés noirs (aucun minimum). Le monde doit être découvert.
+- Une fois recruté, le contrat subsiste malgré une baisse de réputation.
+  Réaffectation gratuite, révocation à tout moment. Une nouvelle embauche exige
+  de repayer intégralement le recrutement et de satisfaire à nouveau les conditions.
+- Un seul contrat actif par mercenaire. Salaire acquis au prorata du temps sous
+  contrat et réglé en fin de mois, y compris en cas de révocation en cours de mois.
+  Un salaire impayé devient un arriéré ; la protection du mercenaire actif est
+  suspendue jusqu'au règlement. Pas d'indemnité de révocation.
+- Masse salariale, salaires acquis, arriérés, dépenses réellement débitées,
+  recrutement et historique financier sont visibles dans Sécurité et Finances.
 
-2. Navigation et piraterie
-- Routes commerciales, ravitaillement automatique et missions manuelles :
-  aperçu des hexagones, danger et possibilité de cliquer pour choisir les
-  points de passage à l'aller. Les escales ravitaillement restent disponibles.
-- Le retour à vide emprunte le trajet le plus court compatible avec l'autonomie.
-- Risque cumulé à l'aller : 1 - produit(1 - risque de chaque entrée).
-- À chaque entrée dans un secteur actif, un cargo chargé peut être attaqué.
-  Toute la marchandise est perdue ; le vaisseau, les infrastructures embarquées
-  et le carburant de propulsion ne sont pas détruits. Les explorateurs,
-  transporteurs d'infrastructures et vaisseaux vides ne sont pas attaqués.
-- Les pertes sont valorisées aux prix de référence du catalogue, sans
-  déduire une deuxième fois le coût des marchandises de la trésorerie.
+2. Mode test
+- « Tout débloquer » active toutes les recherches et les 24 vaisseaux et
+  12 mercenaires, sans filtre de découverte ni exigence de réputation.
+- Les prix sont inchangés. Le mode test ne découvre aucune planète, n'active
+  aucune nouvelle influence et ne modifie pas les relations diplomatiques.
 
-3. Sécurité
-- Onglet recrutement, gestion, affectation hexagonale, carte et piraterie.
-- Quatre profils provisoires servent à tester les rayons 0, 1, 2 et les
-  coefficients de protection. Catalogue final, noms, tarifs et salaires à
-  convenir lors d'une future mise à jour.
-- Les recrues apparaissent après découverte de leur planète, une seule
-  occurrence active par profil. On peut les réaffecter ou les congédier.
-- En cas de chevauchement, le coefficient de protection le plus élevé est
-  appliqué. Un salaire impayé suspend l'effet jusqu'au règlement mensuel suivant.
+3. Carte galactique
+- Dans tous les filtres sectoriels, cliquer sur un astre ouvre sa fiche ;
+  cliquer dans un hexagone libre ouvre sa fiche sectorielle.
+- La fiche sectorielle liste les astres découverts du secteur (coordonnées du
+  centre). Chacun est cliquable. La fiche de l'astre comporte un lien vers
+  son secteur lorsque la grille est affichée.
+- Les couleurs d'influence correspondent aux familles commerciales, avec des
+  nuances par planète, des remplissages désaturés semi-transparents, des
+  contours discrets, des hachures multicolores pour les chevauchements et une légende.
+- Génération V20 : les quatre marchés noirs sont isolés strictement des zones
+  d'influence et de danger de tous les autres marchés, y compris entre eux.
+  Les zones les plus dangereuses sont maintenues à l'écart de la région initiale.
+  Les anciennes cartes ne sont pas redistribuées.
 
-4. Exploitation et sanctions
-- Taux = débit nominal des machines installées / régénération mensuelle x 100.
-  Les machines arrêtées sont incluses ; les limitations réelles de production
-  ne réduisent pas le taux réglementaire.
-- Respect : bonus mensuel de réputation ; surexploitation : pénalité
-  proportionnelle au dépassement, plafonnée à -8 par planète et par mois.
-  Calcul proratisé à partir de la découverte.
-- Paliers existants : majoration fiscale à -25/-50, embargo à -75,
-  blocage industriel et commercial à -100.
-- Les gisements des lunes et astéroïdes ont désormais une régénération
-  positive, généralement lente. Aucun plafond de machines installables.
+4. Ravitaillement
+- Un lot est créé seulement quand le stock réel de la ressource passe le seuil choisi.
+- Le besoin est limité au déficit réel par rapport à 100 %, cargaisons en transit
+  déduites. Il n'est jamais augmenté par une prévision de consommation.
+- Le lot ne grossit pas pendant son exécution ; pas de nouveau déclenchement tant
+  que les livraisons du lot précédent sont encore en transit.
+- La recherche de ravitaillement anticipé fournit désormais une prévision
+  indicative des réserves à l'arrivée, sans influencer le seuil de dispatch.
+- Les éventuels anciens lots V19 sont réinitialisés à la migration, mais les
+  livraisons déjà en vol suivent leur trajet.
 
-5. Ravitaillement automatique et flotte
-- Le seuil choisi déclenche un lot de ravitaillement visant 100 % du stock.
-  La marchandise en transit est comptabilisée pour éviter les départs
-  redondants avec de très petites cargaisons. Une dernière livraison
-  partielle reste possible. L'autonomie dépend toujours de la flotte,
-  du carburant disponible et des escales.
-- Réduction de 25 % sur les vaisseaux exclusifs de la planète à 100/100
-  de réputation ; la revente reste à 50 % du prix catalogue.
-- Tous les modèles, équilibrages et spécialisations de la V18 sont conservés.
+5. Pilotage
+- Tableaux statistiques compacts, titres sur plusieurs lignes, groupes de
+  volume et valeur, en-têtes uniformes. Les tableaux de bord/finances utilisent
+  toute la largeur de travail sur PC ; le journal reste accessible en dessous.
+- Le tableau global ne remonte plus les saturations de machines, camions ni
+  entrepôts : il affiche seulement les alertes stratégiques (réserves faibles,
+  sanctions, épuisement, blocage de vaisseau, piraterie, arriérés salariaux).
+  Les alertes locales restent dans les tableaux planétaires.
+- Le panneau d'alertes conserve son noeud de défilement lors des rafraîchissements.
+- Diplomatie : tous les mondes découverts sont repliés à l'ouverture, avec
+  réputation, relation et évolution du mois. Détails à la demande ; plusieurs
+  fiches peuvent rester dépliées pendant l'actualisation.
 
-6. Tableaux de bord
-- Mois en cours, mois dernier terminé, moyennes des 3 et 12 derniers mois
-  terminés. Les mois déjà enregistrés en V18 restent disponibles pour les
-  indicateurs préexistants. Les pertes de piraterie antérieures à V19 ne
-  sont pas inventées ; les périodes sans mesure affichent un tiret.
-- Pertes par catégorie en volume et en valeur, nombre d'attaques, coûts de
-  recrutement et salaires, classement cliquable des secteurs, journal.
-- Les grandes tables sont défilables horizontalement.
+Les mécaniques V18 et V19 sont conservées : industrie, flotte, transports,
+piraterie, réglementation, stockage, itinéraires et statistiques historiques.
 
 VALIDATION
 ----------
-Tests automatisés du moteur : catalogue et remise, 625 secteurs,
-découverte, chevauchements, corridors, capitaines, traversées d'hexagones,
-risque cumulé, détours/retour, attaque en vol et archive, lots de
-ravitaillement, réglementation et migration V18.
-Test de régression ravitaillement : 34 ravitailleurs disponibles, 600 UE
-manquantes ; deux départs seulement (400 et 200 UE).
-Vérifications de rendu JavaScript sur 19 écrans/états avec DOM simulé.
-Les essais ne remplacent pas une partie complète dans un navigateur.
-La synchronisation Firebase en ligne n'a pas été vérifiée.
+10 suites automatisées moteur réussies (catalogue, offres, mode test, protection,
+salaires proratisés, impayés, ravitaillement, migration, navigation, génération).
+Génération testée sur 16 graines distinctes : aucun chevauchement de zones des
+marchés noirs.
+Scénario de 34 ravitailleurs, réserves 1 000 UE et 1 000 L à 49 % :
+3 départs seulement (510 UE et 510 L livrables au total). À 85 % avec le mode test,
+aucun départ supplémentaire injustifié.
+25 vérifications JavaScript d'écrans et d'états, DOM simulé.
+Un navigateur réel et la synchronisation Firebase en ligne n'ont pas été testés.

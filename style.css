@@ -68,3 +68,35 @@ header{position:sticky;top:0;z-index:5;background:#0d1624;padding:12px 20px;box-
 .piracy-periods thead tr:first-child th:not(:first-child){text-align:center;background:#182a40}
 .piracy-periods thead tr:nth-child(2) th:first-child{position:static}
 .piracy-periods td:nth-child(6),.piracy-periods thead tr:nth-child(2) th:nth-child(5){border-left:2px solid #416079}
+
+/* V20 — use available desktop width; grouped statistics and compact headers. */
+.dashboardview main{display:block;max-width:none}
+.dashboardview aside{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.dashboardview .workspace,.dashboardview .panel,.dashboardview .dashboard-grid,.dashboardview .full-dashboard{min-width:0}
+.compact-tablewrap,.full-dashboard .compact-tablewrap{width:100%;max-width:100%;overflow-x:visible}
+.compact-stat-table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(11px,.94vw,13px)}
+.compact-stat-table th,.compact-stat-table td{white-space:normal;overflow-wrap:anywhere;word-break:normal;padding:7px 4px;line-height:1.28;vertical-align:middle}
+.compact-stat-table th{font-size:clamp(10px,.88vw,12px);text-align:center;background:#182a40;color:#dce7f3}
+.compact-stat-table th:first-child,.compact-stat-table td:first-child{text-align:left;position:static;background:#182a40;box-shadow:none;width:19%}
+.compact-stat-table td:not(:first-child){text-align:right}
+.compact-stat-table th:not(:first-child){width:auto}
+.compact-stat-table td small,.compact-stat-table td button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.grouped-periods .group-head th{background:#1b3043;position:static;text-align:center}
+.grouped-periods .group-head th[rowspan]{background:#182a40;text-align:left;width:19%}
+.grouped-periods .period-subhead th{background:#182a40;position:static;width:auto;text-align:center;box-shadow:none}
+.grouped-periods td:nth-child(6),.grouped-periods .period-subhead th:nth-child(5),.grouped-periods .group-head th:nth-child(3){border-left:2px solid #416079}
+.influence-legend{display:flex;flex-wrap:wrap;gap:7px 14px;padding:8px 0 12px;color:#a6bace;font-size:11px}
+.influence-legend span{display:inline-flex;align-items:center;gap:5px}
+.influence-legend i{width:13px;height:10px;border:1px solid #a6bace55;border-radius:2px;display:inline-block}
+.influence-legend .hatch-swatch{background:repeating-linear-gradient(45deg,#527f8c 0 2px,#2a354a 2px 4px,#916c74 4px 6px)}
+.sector-astro{border-bottom:1px solid #324254;padding:5px 0}
+.mercenary-grade{margin:18px 0 8px;color:#a8bed2}
+.mercenary-card .row,.diplomacy-card .row{flex-wrap:wrap}
+.mercenary-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.mercenary-stats b{display:block;font-variant-numeric:tabular-nums}
+.mercenary-lore{padding:9px 0;color:#bdcddd}
+.mercenary-lore small{display:block}
+.alert-scroll{overflow-y:auto;overflow-x:hidden;overflow-anchor:none;scrollbar-gutter:stable;max-width:100%}
+.alert-item{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:780px){.compact-stat-table th,.compact-stat-table td{padding:6px 2px;font-size:10px}.compact-stat-table th:first-child,.compact-stat-table td:first-child{width:20%}.dashboardview aside{grid-template-columns:1fr}.mercenary-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.compact-stat-table:not(.grouped-periods) th:first-child,.compact-stat-table:not(.grouped-periods) td:first-child{width:var(--firstcol,19%)}
