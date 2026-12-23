@@ -55,3 +55,16 @@ header{position:sticky;top:0;z-index:5;background:#0d1624;padding:12px 20px;box-
 @media(max-width:520px){.metrics.metrics-five{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dashboard-grid>.period-note{grid-column:1/-1}
 #atlasCards>.tile:has(>details[open]){grid-column:1/-1}
+
+/* V19 — shared route chart and dense statistical tables */
+.route-editor .route-sketch{width:100%;height:clamp(250px,40vw,460px);display:block;cursor:crosshair;margin-top:8px;touch-action:manipulation}
+.route-editor .actions{flex-wrap:wrap}
+.tablewrap{max-width:100%;overflow-x:auto}
+.wide-period-table th,.wide-period-table td{white-space:nowrap;font-variant-numeric:tabular-nums}
+.wide-period-table td:not(:first-child){text-align:right}
+.wide-period-table th:first-child,.wide-period-table td:first-child{position:sticky;left:0;z-index:1;background:#142236;box-shadow:1px 0 #31455b}
+.wide-period-table th{font-size:.77rem}
+.wide-period-table td{font-size:.84rem}
+.piracy-periods thead tr:first-child th:not(:first-child){text-align:center;background:#182a40}
+.piracy-periods thead tr:nth-child(2) th:first-child{position:static}
+.piracy-periods td:nth-child(6),.piracy-periods thead tr:nth-child(2) th:nth-child(5){border-left:2px solid #416079}
