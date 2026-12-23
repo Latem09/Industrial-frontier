@@ -30,3 +30,8 @@ header{position:sticky;top:0;z-index:5;background:#0d1624;padding:12px 20px;box-
 @media(max-width:900px){.tree-layout{grid-template-columns:1fr}#techDetails{position:static}.tree-scroll{max-height:52vh}}
 .game-dialog{width:min(520px,calc(100vw - 32px));color:#dae6ef;background:#121e2c;border:1px solid #35495e;border-radius:12px;padding:24px;box-shadow:0 20px 70px #000b}.game-dialog::backdrop{background:#050a12b8}.game-dialog p{white-space:pre-line;line-height:1.55}.game-dialog .actions{justify-content:flex-end;margin-top:18px}.game-dialog input{width:100%;margin-bottom:10px}
 .navgroup{background:#30495c;color:#f0f5fa!important;border-radius:4px;padding:8px 10px!important;margin:14px 0 5px!important;letter-spacing:.065em;font-weight:800;text-transform:uppercase}.navgroup:first-child{margin-top:0!important}
+/* V16: numerical research rates and long historical tables */
+.tech-node{height:104px;gap:4px}
+.tech-node small{line-height:1.2}
+.full-dashboard .tablewrap{overflow-x:auto}
+.tablewrap th,.tablewrap td{word-break:normal;overflow-wrap:normal}
