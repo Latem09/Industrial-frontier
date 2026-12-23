@@ -35,3 +35,23 @@ header{position:sticky;top:0;z-index:5;background:#0d1624;padding:12px 20px;box-
 .tech-node small{line-height:1.2}
 .full-dashboard .tablewrap{overflow-x:auto}
 .tablewrap th,.tablewrap td{word-break:normal;overflow-wrap:normal}
+
+/* V17 — layout aligned on the full available width */
+.metrics.metrics-five{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.metrics-five .metric{min-width:0;padding:10px}
+.metrics-five .metric strong{font-size:clamp(15px,1.65vw,24px);overflow-wrap:anywhere}
+.metrics-five .metric small{font-size:clamp(10px,1vw,13px)}
+.finance-layout>.period-note,.finance-layout>small,.finance-layout>.panel{grid-column:1/-1}
+.balanced-table{table-layout:fixed;width:100%}
+.balanced-table th:first-child,.balanced-table td:first-child{text-align:left}
+.balanced-table th:not(:first-child),.balanced-table td:not(:first-child){text-align:right}
+.balanced-table th{white-space:normal}
+.atlas-details{margin:8px 0}
+.atlas-details .atlas-hide,.atlas-details[open] .atlas-show{display:none}
+.atlas-details[open] .atlas-hide{display:inline}
+#atlasCards{align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+#atlasCards .tile{min-width:0}
+@media(max-width:850px){.metrics.metrics-five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.metrics.metrics-five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dashboard-grid>.period-note{grid-column:1/-1}
+#atlasCards>.tile:has(>details[open]){grid-column:1/-1}
